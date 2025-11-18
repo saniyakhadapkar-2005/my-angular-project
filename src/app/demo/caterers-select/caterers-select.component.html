@@ -1,0 +1,72 @@
+<div class="row">
+  <div class="col-sm-12">
+    <app-card cardTitle="Hello Card">
+      <p>
+        <span *ngIf="getDate">Selected Date: &nbsp;</span>
+        {{ getDate | date: 'mediumDate' }}
+      </p>
+      <form>
+        <div class="menu-container">
+          <div *ngFor="let menu of menuData" class="menu-category">
+            <h3>
+              <b>{{ menu?.menus[0].items[0]?.name }}</b>
+            </h3>
+            <hr />
+            <div *ngFor="let obj of menu?.menus">
+              <h3>{{ obj.items[0]?.menu_category }}</h3>
+              <p>{{ obj.items[0]?.menu_description }}</p>
+              <div class="row">
+                <div *ngFor="let item of obj?.items" class="col-md-3">
+                  <div class="card" style="width: 18rem">
+                    <img
+                      class="card-img-top"
+                      [src]="imageServer + item.submenu_image_path || './assets/images/blank.jpg'"
+                      [alt]="item.submenu_name"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          (change)="onChange($event, item)"
+                          [checked]="checked(item?.submenu_ID)"
+                        />
+                        &nbsp;
+                        {{ item?.submenu_name }} - &#8377; {{ item?.price }}
+                      </h5>
+                      <div class="col-sm-12 mt-2 mb-2" *ngIf="show(item?.id)">
+                        <input type="text" class="form-control" value="" ngClass="field-{{ item?.id }}" />
+                      </div>
+                      <p class="card-text">{{ item.submenu_description }}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button (click)="getSelectedItems()" class="btn btn-primary">View Items</button>
+          <button (click)="logOut()" class="btn btn-primary">Sign Out</button>
+        </div>
+      </form>
+    </app-card>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal1" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel1">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel1">Set Date</h5>
+      </div>
+      <div class="modal-body" *ngIf="catererId && userId">
+        <p style="color: red">Please select a date based on the caterer's availability before choosing a menu.</p>
+        <app-calendar [catererId]="catererId" [userId]="userId" (selected)="selectedDate($event)"></app-calendar>
+      </div>
+      <!-- <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal" (click)="closeModal()">Close</button>
+        <button type="button" class="btn btn-primary" (click)="save1()">Next</button>
+      </div> -->
+    </div>
+  </div>
+</div>

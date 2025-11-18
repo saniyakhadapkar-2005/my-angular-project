@@ -1,0 +1,78 @@
+<div class="row">
+  <div class="col-sm-12">
+    <app-card cardTitle="Hello Card">
+      <form>
+        <div class="menu-container" id="printable">
+          <h2>
+            {{ caterer }}
+            <img src="./assets/images/aaswad.png" alt="Aaswad" style="height: 90px; float: right" />
+          </h2>
+          <p>
+            <span *ngIf="getDate">Selected Date: &nbsp;</span>
+            {{ getDate | date: 'mediumDate' }}
+          </p>
+          <p>{{ address }}</p>
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Item Name</th>
+                <th scope="col">Price</th>
+                <th scope="col">Quantity</th>
+                <th scope="col">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let obj of selected; let i = index">
+                <th scope="row">{{ i + 1 }}</th>
+                <td>{{ obj?.menu_category }} - {{ obj?.submenu_name }}</td>
+                <td>&#8377; {{ obj?.price }}</td>
+                <td>{{ obj?.quantity }}</td>
+                <td>&#8377; {{ totalPerProduct(obj) }}</td>
+              </tr>
+            </tbody>
+          </table>
+          <table class="table table-striped col-md-6">
+            <tbody>
+              <tr>
+                <th>Total Amount</th>
+                <th>Handling Charge</th>
+                <th>Added GST(18%)</th>
+                <th>Grand Total</th>
+              </tr>
+              <tr>
+                <th>&#8377; {{ totalAmount }}</th>
+                <th>&#8377; 500</th>
+                <th>&#8377; {{ tax }}</th>
+                <th>&#8377; {{ grandTotal }}</th>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <button type="button" (click)="confirm()" class="btn btn-primary">Confirm Order</button>
+      </form>
+    </app-card>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Make Payment</h5>
+      </div>
+      <div class="modal-body">
+        <img src="./assets/images/qrcode.png" alt="QR" class="img" style="height: 360px" />
+        <p style="color: red">
+          Make the payment and share the receipt on the WhatsApp number 9876543210. You will receive a confirmation shortly. For now, click
+          on 'Save Changes' — it will download the receipt.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal" (click)="closeModal()">Close</button>
+        <button type="button" class="btn btn-primary" (click)="save()">Next</button>
+      </div>
+    </div>
+  </div>
+</div>

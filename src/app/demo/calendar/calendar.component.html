@@ -1,0 +1,29 @@
+<div class="row">
+  <div class="col-md-6">
+    <!-- Bootstrap form group -->
+    <div class="form-group">
+      <label for="datepicker">
+        <b *ngIf="iscaterer">Add No Availability Date</b>
+        <b *ngIf="!iscaterer">Select Event Date</b>
+      </label>
+      <input type="text" id="datepicker" class="form-control" placeholder="DD-MM-YYYY" />
+    </div>
+  </div>
+  <div class="col-md-6" *ngIf="iscaterer">
+    <table class="table table-bordered table-striped">
+      <thead>
+        <tr>
+          <th>Not Available At</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let booking of upcomingBookings">
+          <td>{{ booking.confirmed_at | date: 'mediumDate' }}</td>
+        </tr>
+        <tr *ngIf="!upcomingBookings?.length">
+          <td>No Record</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

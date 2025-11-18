@@ -1,0 +1,57 @@
+<div class="row">
+  <app-card cardTitle="Hello Card">
+    <h2 align="center">Register</h2>
+    <div class="col-md-6">
+      <form>
+        <div class="form-group">
+          <label for="exampleInputEmail1">Username</label>
+          <input type="text" class="form-control" id="username" aria-describedby="emailHelp" placeholder="Enter User Name" />
+        </div>
+        <div class="form-group">
+          <label for="exampleInputPassword1">Password</label>
+          <input type="password" class="form-control" id="exampleInputPassword1" placeholder="Password" />
+        </div>
+        <div class="form-group">
+          <label for="exampleFormControlTextarea1">Example textarea</label>
+          <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Submit</button>
+      </form>
+      <form #registerForm="ngForm" (ngSubmit)="onSubmit(registerForm)">
+        <label><b>Name:</b></label>
+        <input type="text" name="name" ngModel placeholder="Name" maxlength="30" />
+        <br />
+        <br />
+
+        <label><b>Password:</b></label>
+        <input type="password" name="password" ngModel placeholder="Password" maxlength="30" />
+        <br />
+        <br />
+
+        <label><b>Email:</b></label>
+        <input type="email" name="email" ngModel placeholder="Email" maxlength="30" />
+        <br />
+        <br />
+
+        <label><b>Address:</b></label>
+        <input type="text" name="address" ngModel placeholder="Address" maxlength="30" />
+        <br />
+        <br />
+
+        <label><b>Date:</b></label>
+        <input type="date" name="date" ngModel />
+        <br />
+        <br />
+
+        <label><b>Feedback:</b></label>
+        <br />
+        <textarea name="feedback" ngModel placeholder="Please give your feedback here"></textarea>
+        <br />
+        <br />
+
+        <button type="submit">Register</button>
+      </form>
+    </div>
+  </app-card>
+  <div></div>
+</div>

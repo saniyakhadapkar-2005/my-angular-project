@@ -1,0 +1,87 @@
+<div class="auth-wrapper">
+  <div class="auth-content">
+    <div class="auth-bg">
+      <span class="r"></span>
+      <span class="r s"></span>
+      <span class="r s"></span>
+      <span class="r"></span>
+    </div>
+    <div class="card">
+      <form [formGroup]="myForm" (ngSubmit)="onSignUp()">
+        <div class="card-body text-center">
+          <div class="mb-4">
+            <i class="feather icon-user-plus auth-icon"></i>
+          </div>
+          <h3 class="mb-4">Sign up</h3>
+          <div class="mb-3">
+            <div class="input-group">
+              <input id="username" class="form-control" formControlName="username" placeholder="User Name" />
+            </div>
+            <div *ngIf="myForm.get('username').invalid && myForm.get('username').touched">
+              <p class="color-red" *ngIf="myForm.get('username').hasError('required')">Name is required.</p>
+              <p class="color-red" *ngIf="myForm.get('username').hasError('minlength')">Name must be at least 3 characters long.</p>
+            </div>
+          </div>
+          <div class="mb-3">
+            <div class="input-group">
+              <input id="password" class="form-control" formControlName="password" type="password" placeholder="Password" />
+            </div>
+            <div *ngIf="myForm.get('password').invalid && myForm.get('password').touched">
+              <p class="color-red" *ngIf="myForm.get('password').hasError('required')">Password is required.</p>
+              <p class="color-red" *ngIf="myForm.get('password').hasError('minlength')">Password must be at least 6 characters long.</p>
+              <p class="color-red" *ngIf="myForm.get('password').hasError('pattern')">
+                Password must contain at least one uppercase letter, one number, and one special character.
+              </p>
+            </div>
+          </div>
+          <div class="mb-3">
+            <div class="input-group">
+              <input
+                id="confirmPassword"
+                class="form-control"
+                formControlName="confirmPassword"
+                type="password"
+                placeholder="Confirm Password"
+              />
+            </div>
+            <p class="color-red" *ngIf="myForm.hasError('passwordMismatch') && myForm.get('confirmPassword').touched">
+              Passwords do not match. Please check again.
+            </p>
+            <div *ngIf="myForm.get('confirmPassword').invalid && myForm.get('confirmPassword').touched">
+              <p class="color-red" *ngIf="myForm.get('confirmPassword').hasError('required')">Password conformation is required.</p>
+            </div>
+          </div>
+          <!-- Role Dropdown -->
+          <div class="mb-3">
+            <select id="role" formControlName="role" class="form-control">
+              <option value="" disabled selected>Select Role</option>
+              <option *ngFor="let role of roles" [value]="role">{{ role }}</option>
+            </select>
+            <div *ngIf="myForm.get('role').invalid && myForm.get('role').touched">
+              <p class="color-red">Role is required.</p>
+            </div>
+          </div>
+          <div class="form-group" *ngIf="myForm.value.role === 'USER'">
+            <textarea id="address" formControlName="address" placeholder="Addess" class="form-control" rows="3"></textarea>
+            <div *ngIf="myForm.get('address').invalid && myForm.get('address').touched">
+              <p class="color-red" *ngIf="myForm.get('address').hasError('required')">Address is required.</p>
+            </div>
+          </div>
+          <div class="mb-3" *ngIf="myForm.value.role === 'CATERER'">
+            <div class="input-group">
+              <input id="caterername" class="form-control" formControlName="caterername" placeholder="Caterer Name" />
+            </div>
+            <div *ngIf="myForm.get('caterername').invalid && myForm.get('caterername').touched">
+              <p class="color-red" *ngIf="myForm.get('caterername').hasError('required')">Caterer name is required.</p>
+            </div>
+          </div>
+          <button class="btn btn-primary shadow-2 mb-4">Sign up</button>
+          <p class="mb-0 text-muted">
+            Already have an account?
+            <a [routerLink]="['/auth/signin']">Log in</a>
+          </p>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

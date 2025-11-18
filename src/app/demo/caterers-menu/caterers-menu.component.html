@@ -1,0 +1,47 @@
+<div class="row">
+  <div class="col-sm-12">
+    <app-card cardTitle="Hello Card">
+      <app-calendar [catererId]="catererId" [userId]="userId" (selected)="selectedDate($event)"></app-calendar>
+      <form>
+        <div class="menu-container">
+          <div *ngFor="let menu of menuData" class="menu-category">
+            <h2>{{ menu.menu_category }}</h2>
+            <p>{{ menu.menu_description }}</p>
+
+            <div class="row">
+              <div *ngFor="let submenu of menu.submenus" class="col-md-3">
+                <!-- If you have images, replace the src with submenu.submenu_image_path -->
+                <div class="card" style="width: 18rem">
+                  <img
+                    class="card-img-top"
+                    [src]="imageServer + submenu.submenu_image_path || './assets/images/blank.jpg'"
+                    [alt]="submenu.submenu_name"
+                  />
+                  <div class="card-body">
+                    <h5 class="card-title">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        (change)="onChange($event?.target['checked'], submenu?.submenu_ID)"
+                        [checked]="checked(submenu?.submenu_ID)"
+                      />
+                      &nbsp;
+                      {{ submenu.submenu_name }}
+                    </h5>
+                    <div class="col-sm-12 mt-2 mb-2" *ngIf="show(submenu?.submenu_ID)">
+                      <input type="text" class="form-control" value="" placeholder="Price" ngClass="field-{{ submenu?.submenu_ID }}" />
+                    </div>
+                    <p class="card-text">{{ submenu.submenu_description }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button (click)="getSelectedItems()" class="btn btn-primary">Add/UpdAte Items</button>
+          <button (click)="addMenu()" class="btn btn-primary" type="button">Add menu</button>
+          <button (click)="logOut()" class="btn btn-primary" type="button">Sign Out</button>
+        </div>
+      </form>
+    </app-card>
+  </div>
+</div>
